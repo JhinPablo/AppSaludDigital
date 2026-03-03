@@ -14,3 +14,11 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+# Local backend env
+backend/.env
+
+# Bytecode
+**/__pycache__/
+
+# Runtime logs
+frontend/*.log
