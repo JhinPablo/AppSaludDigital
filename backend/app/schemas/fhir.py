@@ -22,6 +22,13 @@ class PatientFHIRResponse(BaseModel):
     medicalSummary: str
 
 
+class PatientClinicalResponse(BaseModel):
+    resourceType: str = "Patient"
+    id: int
+    gender: str
+    medicalSummary: str
+
+
 class ObservationCreate(BaseModel):
     patient_id: int
     code: str = Field(..., min_length=2, max_length=40)

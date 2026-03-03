@@ -28,6 +28,13 @@ OUTLIER_RULES = {
     "weight": lambda v: v < 20 or v > 300,
 }
 
+OBSERVATION_UNITS = {
+    "heart_rate": ["bpm"],
+    "spo2": ["%"],
+    "temperature": ["C"],
+    "weight": ["kg"],
+}
+
 
 def api_get(path: str, params: dict | None = None):
     return requests.get(f"{backend_url}{path}", headers=headers, params=params, timeout=20)
@@ -68,12 +75,23 @@ with st.expander("Crear paciente"):
         if resp.ok:
             st.json(resp.json())
 
+with st.expander("Buscar paciente por identificador"):
+    patient_identifier = st.text_input("Documento del paciente (exacto)", value="")
+    if st.button("Buscar paciente por documento"):
+        if not patient_identifier.strip():
+            st.warning("Ingresa un identificador para buscar")
+        else:
+            resp = api_get(f"/fhir/Patient/identifier/{patient_identifier.strip()}")
+            show_response(resp)
+            if resp.ok:
+                st.json(resp.json())
+
 with st.expander("Crear observacion"):
     with st.form("create_obs"):
         patient_id = st.number_input("Patient ID", min_value=1, step=1)
         code = st.selectbox("Codigo", ["heart_rate", "spo2", "temperature", "weight"])
         value = st.number_input("Valor", value=0.0)
-        unit = st.text_input("Unidad", value="bpm")
+        unit = st.selectbox("Unidad", OBSERVATION_UNITS[code])
         submit_obs = st.form_submit_button("Guardar observacion")
 
     if submit_obs:

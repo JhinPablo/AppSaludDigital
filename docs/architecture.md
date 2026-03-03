@@ -11,7 +11,7 @@ flowchart LR
 
 ## Decisiones tecnicas
 - FastAPI por tipado y velocidad de desarrollo.
-- SQLAlchemy para portabilidad y escalamiento.
+- PostgreSQL para portabilidad y escalamiento.
 - Cifrado simetrico Fernet para campos sensibles.
 - Doble API Key para separar autenticacion de autorizacion.
 - Estructura FHIR-lite para interoperabilidad incremental.
