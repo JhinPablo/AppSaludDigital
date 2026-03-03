@@ -1,0 +1,52 @@
+{
+  "info": {
+    "name": "ProyectoSalud FHIR-lite",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Patient - Success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "X-Access-Key", "value": "{{access_key}}"},
+          {"key": "X-Permission-Key", "value": "{{medico_key}}"},
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "url": "{{base_url}}/fhir/Patient",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"given_name\": \"Ana\",\n  \"family_name\": \"Lopez\",\n  \"gender\": \"female\",\n  \"birth_date\": \"1985-05-10\",\n  \"identification_doc\": \"CC123\",\n  \"medical_summary\": \"Paciente con riesgo cardiovascular\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete Patient - Forbidden for Medico",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {"key": "X-Access-Key", "value": "{{access_key}}"},
+          {"key": "X-Permission-Key", "value": "{{medico_key}}"}
+        ],
+        "url": "{{base_url}}/fhir/Patient/1"
+      }
+    },
+    {
+      "name": "Get Patient - Paginated",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "X-Access-Key", "value": "{{access_key}}"},
+          {"key": "X-Permission-Key", "value": "{{admin_key}}"}
+        ],
+        "url": "{{base_url}}/fhir/Patient?limit=10&offset=0"
+      }
+    }
+  ],
+  "variable": [
+    {"key": "base_url", "value": "http://localhost:8000"},
+    {"key": "access_key", "value": "entrada-clinica-1"},
+    {"key": "admin_key", "value": "admin-key-segura"},
+    {"key": "medico_key", "value": "medico-key-segura"}
+  ]
+}
